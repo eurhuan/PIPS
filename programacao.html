@@ -1,0 +1,103 @@
+<!-- --- START OF FILE programacao.html --- -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programação - PROTÓTIPO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><div class="logo-box"></div> PROTÓTIPO</a>
+            <nav class="nav-links">
+                <a href="index.html">Visão Geral</a>
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="ministerios.html">Ministérios</a>
+                <a href="programacao.html" class="active">Programação</a>
+            </nav>
+            <button class="menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Título menor para ocupar menos espaço -->
+    <div class="page-header container reveal-up" style="padding: 120px 0 40px; text-align: center;">
+        <h1 class="title-hero" style="font-size: 3.5rem;">Participe.</h1>
+        <p class="subtitle" style="margin-top: 10px;">Encontros semanais e eventos especiais.</p>
+    </div>
+
+    <section class="section-pad" style="padding-top: 0; min-height: 60vh;">
+        <div class="container">
+            <div class="split-layout">
+                
+                <!-- COLUNA 1: REUNIÕES FIXAS -->
+                <div class="reveal-up">
+                    <h2 class="title-section" style="font-size: 1.8rem; margin-bottom: 10px;">Reuniões Fixas</h2>
+                    <div style="width: 50px; height: 3px; background: var(--text-primary); margin-bottom: 20px;"></div>
+                    
+                    <table class="schedule-table compact-table">
+                        <tr>
+                            <td class="day-cell">Domingo<br><span style="font-size: 1rem; color: var(--text-secondary); font-weight: 500;">09:00</span></td>
+                            <td class="event-cell">
+                                <h4>Escola Bíblica (EBD)</h4>
+                                <p>Classes divididas por idades.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Domingo<br><span style="font-size: 1rem; color: var(--text-secondary); font-weight: 500;">18:30</span></td>
+                            <td class="event-cell">
+                                <h4>Culto Solene</h4>
+                                <p>Nosso encontro principal da semana.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Quarta<br><span style="font-size: 1rem; color: var(--text-secondary); font-weight: 500;">20:00</span></td>
+                            <td class="event-cell">
+                                <h4>Culto de Oração</h4>
+                                <p>Tempo dedicado à oração e doutrina.</p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- COLUNA 2: EVENTOS ESPECIAIS (CARDS COMPACTOS) -->
+                <div class="reveal-up" style="transition-delay: 0.1s;">
+                    <h2 class="title-section" style="font-size: 1.8rem; margin-bottom: 10px;">Próximos Eventos</h2>
+                    <div style="width: 50px; height: 3px; background: var(--text-primary); margin-bottom: 20px;"></div>
+                    
+                    <div class="compact-grid">
+                        
+                        <!-- Card Evento 1 -->
+                        <div class="agenda-card compact">
+                            <div class="agenda-banner" style="background-image: url('https://images.unsplash.com/photo-1544427920-c49ccf18c212?w=300&q=80');"></div>
+                            <div class="agenda-info">
+                                <span class="badge">Sáb, 15 de Agosto</span>
+                                <h3>Conferência de Jovens</h3>
+                                <p>Um dia de palestras e comunhão. Inscrições abertas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Evento 2 -->
+                        <div class="agenda-card compact">
+                            <div class="agenda-banner" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=300&q=80');"></div>
+                            <div class="agenda-info">
+                                <span class="badge">Sex, 21 de Agosto</span>
+                                <h3>Jantar de Casais</h3>
+                                <p>Invista no seu relacionamento. Garanta seu convite.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer><div class="container"><div style="text-align:center; color: var(--text-secondary);">&copy; 2026 PROTÓTIPO.</div></div></footer>
+    <script src="script.js"></script>
+</body>
+</html>

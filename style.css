@@ -1,0 +1,281 @@
+/* ==========================================================================
+   APPLE DESIGN SYSTEM & RESET (Grayscale Premium)
+   ========================================================================== */
+:root {
+    --bg-page: #f5f5f7;        /* Fundo cinza super claro (Apple) */
+    --bg-card: #ffffff;        /* Fundo dos blocos */
+    --text-primary: #1d1d1f;   /* Preto suave */
+    --text-secondary: #86868b; /* Cinza médio para leitura */
+    --border-color: #d2d2d7;   /* Bordas sutis */
+    
+    --radius-sm: 12px;
+    --radius-md: 24px;
+    --radius-lg: 40px;         /* Squircles Apple */
+    
+    /* A Curva de Animação clássica da Apple (Suave e Magnética) */
+    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 0.8s var(--ease-apple);
+    --transition-fast: all 0.3s var(--ease-apple);
+
+    --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-stack); background: var(--bg-page); color: var(--text-primary); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ==========================================================================
+   LAYOUT & TIPOGRAFIA FLUIDA
+   ========================================================================== */
+.container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+.section-pad { padding: 120px 0; }
+.page-header { padding: 180px 0 80px; text-align: center; }
+
+/* Títulos gigantes que diminuem no celular sozinhos */
+.title-hero { font-size: clamp(3rem, 8vw, 7rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+.title-section { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
+.subtitle { font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--text-secondary); font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.text-block p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+
+/* ==========================================================================
+   COMPONENTES GERAIS (Botões, Selos, Modais)
+   ========================================================================== */
+.btn { 
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 32px; border-radius: 40px; font-size: 1rem; font-weight: 600;
+    transition: var(--transition-fast); cursor: pointer; border: none;
+}
+.btn-dark { background: var(--text-primary); color: #fff; }
+.btn-dark:hover { transform: scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.btn-light { background: #fff; color: var(--text-primary); border: 1px solid var(--border-color); }
+.btn-light:hover { background: var(--bg-page); transform: scale(1.03); }
+
+/* Badges (Selos) */
+.badge {
+    display: inline-block;
+    background-color: var(--text-primary) !important;
+    color: #fff !important;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1;
+    width: max-content; /* Trava o tamanho para abraçar só o texto */
+}
+
+/* Modais de Pop-up (Para os Ministérios) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: var(--transition-fast);
+    padding: 20px;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal-box {
+    background: var(--bg-card);
+    width: 100%; max-width: 500px;
+    padding: 40px; border-radius: var(--radius-md);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    position: relative;
+    transform: scale(0.95) translateY(20px);
+    transition: var(--transition-fast);
+}
+.modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+
+.modal-close {
+    position: absolute; top: 24px; right: 24px;
+    background: #e5e5ea; border: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); transition: 0.2s;
+}
+.modal-close:hover { background: var(--text-primary); color: #fff; }
+
+.modal-content-area h3 { font-size: 2rem; margin-bottom: 16px; padding-right: 40px; color: var(--text-primary); }
+.modal-content-area p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; margin-bottom: 16px; }
+
+/* ==========================================================================
+   CABEÇALHO (GLASSMORPHISM)
+   ========================================================================== */
+header { 
+    position: fixed; top: 0; width: 100%; z-index: 9999; 
+    background: rgba(245, 245, 247, 0.7); 
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition-fast);
+}
+.nav-container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.logo-box { width: 24px; height: 24px; background: var(--text-primary); border-radius: 6px; }
+
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); opacity: 0.8; transition: var(--transition-fast); }
+.nav-links a:hover, .nav-links a.active { opacity: 1; transform: scale(1.05); }
+.menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+
+/* ==========================================================================
+   MOTION DESIGN CLASSES (Animam ao dar scroll)
+   ========================================================================== */
+.reveal-up { opacity: 0; transform: translateY(60px); transition: var(--transition-slow); }
+.reveal-up.active { opacity: 1; transform: translateY(0); }
+
+.reveal-scale { opacity: 0; transform: scale(0.95); transition: var(--transition-slow); }
+.reveal-scale.active { opacity: 1; transform: scale(1); }
+
+/* ==========================================================================
+   HERO SECTION (HOME)
+   ========================================================================== */
+.hero-section {
+    padding-top: 150px; display: flex; flex-direction: column;
+    align-items: center; text-align: center; 
+}
+.hero-text-area { max-width: 800px; margin: 0 auto 60px auto; padding: 0 24px; z-index: 2; position: relative; }
+
+.hero-image-area {
+    width: 90%; max-width: 1400px; height: 60vh; min-height: 400px;
+    background-color: #e5e5ea; border-radius: var(--radius-lg);
+    margin: 0 auto 60px auto;
+    background-size: cover; background-position: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); z-index: 1;
+}
+
+/* ==========================================================================
+   BENTO GRID (Design Apple de Mosaico - HOME)
+   ========================================================================== */
+.bento-grid { 
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 350px); 
+    gap: 24px; margin-top: 60px; 
+}
+
+.bento-item { 
+    background: var(--bg-card); border-radius: var(--radius-lg); 
+    display: flex; flex-direction: column; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
+    transition: var(--transition-fast); overflow: hidden; 
+}
+.bento-item:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+
+.span-2 { grid-column: span 2; }
+.span-row-2 { grid-row: span 2; }
+
+.bento-img { 
+    flex-grow: 1; min-height: 180px; width: 100%;
+    background-size: cover !important; background-position: center !important; 
+    background-color: #e5e5ea;
+}
+.bento-content { padding: 40px; z-index: 2; position: relative; }
+
+.bento-item.dark { background: var(--text-primary); color: #fff; justify-content: center; }
+.bento-item.dark .text-secondary { color: rgba(255,255,255,0.7); }
+
+/* ==========================================================================
+   MINISTÉRIOS
+   ========================================================================== */
+.ministry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; margin-top: 40px; }
+.ministry-card {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    overflow: hidden; transition: var(--transition-slow); display: flex; flex-direction: column; cursor: pointer;
+}
+.ministry-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+
+.ministry-img {
+    height: 280px; background: #e5e5ea; display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); font-size: 1.2rem; font-weight: 600; border-bottom: 1px solid var(--border-color);
+}
+.ministry-info { padding: 40px; display: flex; flex-direction: column; flex-grow: 1; }
+.ministry-info h3 { font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.ministry-info p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.5; margin-bottom: 30px; flex-grow: 1; }
+
+.btn-link { align-self: flex-start; font-weight: 600; font-size: 1.1rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px; transition: gap 0.3s var(--ease-apple); }
+.ministry-card:hover .btn-link { gap: 16px; }
+
+/* ==========================================================================
+   LIDERANÇA (Sobre Nós)
+   ========================================================================== */
+.leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+.leader-card { text-align: center; padding: 30px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); transition: var(--transition-fast); }
+.leader-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+.leader-avatar { width: 120px; height: 120px; border-radius: 50%; background: #e5e5ea; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+.leader-card h4 { font-size: 1.2rem; margin-bottom: 5px; }
+.leader-card p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0; }
+
+/* ==========================================================================
+   PROGRAMAÇÃO (Tela Dividida)
+   ========================================================================== */
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+/* Tabela Fixa */
+.schedule-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.schedule-table tr { border-bottom: 1px solid var(--border-color); transition: var(--transition-fast); cursor: pointer; }
+.schedule-table tr:hover { background: #fff; transform: scale(1.02); border-radius: var(--radius-sm); }
+.compact-table td { padding: 20px 10px; }
+.compact-table .day-cell { font-size: 1.2rem; font-weight: 700; width: 25%; }
+.event-cell h4 { font-size: 1.2rem; margin-bottom: 8px; }
+.event-cell p { color: var(--text-secondary); margin-bottom: 0; }
+
+/* Cards de Eventos Especiais */
+.compact-grid { display: flex; flex-direction: column; gap: 20px; }
+.agenda-card { display: flex; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; transition: var(--transition-fast); }
+.agenda-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+.agenda-card.compact { flex-direction: row; height: 140px; }
+.agenda-card.compact .agenda-banner { width: 140px; height: 100%; background-size: cover; background-position: center; border-right: 1px solid var(--border-color); }
+.agenda-card.compact .agenda-info { padding: 20px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+.agenda-card.compact h3 { font-size: 1.2rem; margin-bottom: 5px; }
+.agenda-card.compact p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0; }
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+footer { background: var(--bg-card); padding: 80px 0 40px; border-top: 1px solid var(--border-color); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+.footer-link { color: var(--text-secondary); display: block; margin-bottom: 12px; transition: 0.2s; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* ==========================================================================
+   RESPONSIVIDADE (Celulares e Tablets)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .bento-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .span-2 { grid-column: span 1; }
+    .content-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 900px) {
+    .split-layout { grid-template-columns: 1fr; gap: 40px; }
+    .agenda-card.compact { flex-direction: column; height: auto; }
+    .agenda-card.compact .agenda-banner { width: 100%; height: 180px; border-right: none; border-bottom: 1px solid var(--border-color); }
+}
+
+@media (max-width: 768px) {
+    .nav-links { 
+        position: fixed; top: 70px; left: 0; width: 100%; height: 0; 
+        background: rgba(245, 245, 247, 0.98); backdrop-filter: blur(20px);
+        flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+        overflow: hidden; transition: var(--transition-slow); border-bottom: 1px solid var(--border-color);
+    }
+    .nav-links.mobile-active { height: calc(100vh - 70px); }
+    .nav-links a { font-size: 1.5rem; }
+    .menu-btn { display: block; }
+    
+    .bento-grid { grid-template-columns: 1fr; }
+    .span-2, .span-row-2 { grid-column: span 1; grid-row: span 1; min-height: 300px; }
+    
+    .compact-table tr { display: flex; flex-direction: column; padding: 24px 0; }
+    .compact-table .day-cell { width: 100%; padding-bottom: 10px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+}

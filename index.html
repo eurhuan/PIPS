@@ -1,0 +1,100 @@
+<!-- --- START OF FILE index.html --- -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - PROTÓTIPO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"></div> PROTÓTIPO
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Visão Geral</a>
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="ministerios.html">Ministérios</a>
+                <a href="programacao.html">Programação</a>
+            </nav>
+            <button class="menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-text-area reveal-up">
+            <h1 class="title-hero">Fé.<br>Propósito.<br>Comunidade.</h1>
+            <p class="subtitle" style="margin: 24px 0 40px;">Um espaço focado em conexão real e crescimento espiritual.</p>
+            <a href="programacao.html" class="btn btn-dark">Nossos Horários</a>
+        </div>
+        
+        <!-- Imagem Principal Corrigida -->
+        <div class="hero-image-area reveal-scale" style="background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80');"></div>
+    </section>
+
+    <!-- BENTO GRID (Mosaico) -->
+    <section class="section-pad" style="background: #fff;">
+        <div class="container">
+            <div class="reveal-up">
+                <h2 class="title-section">Tudo o que<br>acontece aqui.</h2>
+                <p class="subtitle">Deslize para descobrir nossas áreas.</p>
+            </div>
+
+            <div class="bento-grid">
+                
+                <!-- Card 1: Texto em cima, Imagem embaixo -->
+                <div class="bento-item span-2 reveal-scale">
+                    <div class="bento-content">
+                        <h3 style="font-size: 2rem;">Culto de Celebração</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">Todos os domingos, nossa família se reúne para adorar.</p>
+                    </div>
+                    <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1510563800743-aed236490d08?w=800&q=80');"></div>
+                </div>
+
+                <!-- Card 2: Apenas Texto Escuro -->
+                <div class="bento-item dark reveal-scale">
+                    <div class="bento-content">
+                        <h3 style="font-size: 1.5rem;">Células / GF</h3>
+                        <p class="text-secondary" style="margin: 10px 0 20px;">Pequenos grupos espalhados pela cidade durante a semana.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Texto em cima, Imagem vertical embaixo -->
+                <div class="bento-item span-row-2 reveal-scale">
+                    <div class="bento-content">
+                        <h3 style="font-size: 1.5rem;">Ação Social</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">Impactando nossa comunidade com amor prático e doações.</p>
+                    </div>
+                    <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80');"></div>
+                </div>
+
+                <!-- Card 4: Apenas Texto Claro -->
+                <div class="bento-item reveal-scale">
+                    <div class="bento-content">
+                        <h3 style="font-size: 1.5rem;">Ministério Infantil</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">Um ambiente seguro e divertido para as crianças aprenderem sobre Deus.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Imagem em cima, Texto embaixo -->
+                <div class="bento-item span-2 reveal-scale">
+                    <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1523580494112-071d4581a59c?w=800&q=80');"></div>
+                    <div class="bento-content">
+                        <h3 style="font-size: 2rem;">Mocidade</h3>
+                        <p style="color: var(--text-secondary); margin-top: 10px;">Jovens vivendo propósitos reais através de comunhão e estudo.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer><div class="container"><div style="text-align:center; color: var(--text-secondary);">&copy; 2026 PROTÓTIPO.</div></div></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
